@@ -17,21 +17,20 @@ const notes=[
 ['♡','El famoso papelito','Antes anotaba lo que quería decirte porque al verte se me olvidaba todo, y mira, ahora hasta les hice una página a mis papelitos jajajaja'],
 ['✧','¿Un café, corazón?','Me gustaría invitarte a tomar un cafecito y ver el atardecer contigo, tengo ganas de escuchar tus historias y contarte las mías, ¿escogemos un día que nos quede bien a los dos?']]
 const d=$('dialog'),start=$('#start'),next=$('#next'),help=$('#help'),pet=$('#pet')
-const places=[start,$('#drop'),pet,$('#sun')]
+const places=[start,$('#drop'),$('#star'),$('#sun')]
 const clues=[
  '',
  'Una gotita se escondió entre los claveles, ¿la encuentras?',
- 'La pequeña guardiana tiene el último papelito, dale una caricia',
+ 'Una estrellita guarda el último papelito, ¿la ves junto a la gatita?',
  'Queda una sorpresa donde se esconde el sol al atardecer',
  'Ya los encontraste todos, toca cada papelito para volver a leerlo'
 ]
-const tips=['','Toca la gotita celeste abajo a la izquierda','Toca a la gatita gris','Toca el corazón que brilla en el sol']
+const tips=['','Toca la gotita celeste abajo a la izquierda','Toca la estrella a la derecha de la gatita','Toca el corazón que brilla en el sol']
 const progress=$('article small'),description=$('article p')
 description.setAttribute('aria-live','polite')
 const key='jardin-sorpresa-completa-v1'
 let step=0,index=0,timer
 try{if(localStorage.getItem(key)==='yes')step=4}catch{}
-pet.insertAdjacentHTML('beforeend','<span class="token" hidden aria-hidden="true">✧</span>')
 function render(){
  if(!step)return
  const all=step===4
@@ -45,14 +44,14 @@ function render(){
   place.classList.remove('guide')
   if(!i)return
   const active=all||step===i
-  if(i!==2)place.hidden=!active
+  place.hidden=!active
   const mark=place.querySelector('.token')
   mark.hidden=!active
   if(all){
    place.classList.add('found')
    mark.textContent=i===3?'♡':String(i+1)
    place.setAttribute('aria-label',i===3?'Volver a ver la invitación':'Papelito '+(i+1)+', '+notes[i][1])
-  }else if(i===2)place.setAttribute('aria-label',active?'Acariciar a la gatita y leer su papelito':'Acariciar a la gatita')
+  }
  })
 }
 function show(i){
@@ -60,7 +59,7 @@ function show(i){
  index=i
  const [icon,title,body]=notes[i]
  $('#stamp').textContent=icon;$('h2').textContent=title;$('#note').textContent=body
- $('#number').textContent=i===3?'Para ti, corazón':'Papelito 0'+(i+1)+' / 03'
+ $('#number').textContent=i===3?'Para ti, Mildred':'Papelito 0'+(i+1)+' / 03'
  next.textContent=i===3?'Responder en Instagram ↗':'Cerrar el papelito'
  $('#instructions').textContent=i===3?'Cierra con la × para ver todos tus papelitos':step===4?'':'Al cerrar aparecerá una pista en el jardín'
  d.showModal()
@@ -80,14 +79,12 @@ help.onclick=()=>{
  description.textContent=tips[step]
  places[step].classList.add('guide')
 }
+pet.onclick=()=>{
+ clearTimeout(timer)
+ $('#hint').classList.add('show')
+ timer=setTimeout(()=>$('#hint').classList.remove('show'),2300)
+}
 places.forEach((place,i)=>place.onclick=()=>{
- if(i===2&&step!==2&&step!==4){
-  clearTimeout(timer)
-  $('#hint').textContent=['Miau, abre el primero ♡','Busca la gotita celeste ♡','','Mira el sol ♡'][step]
-  $('#hint').classList.add('show')
-  timer=setTimeout(()=>$('#hint').classList.remove('show'),2300)
-  return
- }
  $('#hint').classList.remove('show')
  show(i)
 })

@@ -50,7 +50,7 @@ main.seeking article{top:20%}
 .token{display:grid;place-items:center;position:relative;background:#fff2cd;color:#812c45;font:24px Georgia;width:42px;height:42px;border-radius:50%;box-shadow:0 3px 12px #51203855,0 0 0 3px #ffebb577;animation:float 2s ease-in-out infinite alternate}
 #drop .token{border-radius:50% 0 50% 50%;transform:rotate(-45deg);background:#c8e5e3;color:#21435a}
 #drop .token span{transform:rotate(45deg)}
-#pet .token{position:absolute;right:0;top:12%}
+#star{left:91%;top:76%;width:60px;height:60px}#hint{pointer-events:none;z-index:5}
 .token:after{content:"";position:absolute;inset:-8px;border:2px solid #fff8da;border-radius:50%;animation:ripple 2s infinite}
 @keyframes float{to{translate:0 -6px}}
 @keyframes ripple{to{transform:scale(1.55);opacity:0}}
@@ -66,7 +66,7 @@ main.seeking article{top:12%;padding:0 12px}
 .seeking article p{margin:6px auto;font-size:16px;line-height:1.32}
 #sun{left:56.59%;top:57.41%}
 #drop{left:18%;top:79%}
-#pet .token{right:-8%;top:13%}
+#star{left:89%;top:79%;width:54px;height:54px}
 }
 @media(max-width:360px),(max-height:640px){.seeking h1{font-size:32px}.seeking article p{font-size:15px}#help{padding:8px 14px}}
 </style>
@@ -105,6 +105,7 @@ main.seeking article{top:12%;padding:0 12px}
 <header><span id="signature">Con cariño, Antonio</span><button id="weather" aria-pressed="true">☂　Lluvia</button></header>
 <article><small>✧　 Para Mildred　 ✧</small><h1>Un jardín<br><i>de papel</i></h1><p>Escondí tres papelitos en el jardín,<br>la pequeña de aquí sabe dónde están</p><button class="cta" id="start">Abrir el primer papelito　→</button><button hidden id="help">Dame otra pista</button></article>
 <button hidden id="drop" class="spot" aria-label="Gota entre los claveles"><span class="token"><span>✧</span></span></button>
+<button hidden id="star" class="spot" aria-label="Estrellita junto a la gatita"><span class="token">★</span></button>
 <button hidden id="sun" class="spot" aria-label="Corazón del sol"><span class="token">♡</span></button>
 <button id="pet" aria-label="Acariciar a la gatita"><svg viewBox="0 0 220 220">
 <defs><radialGradient id="fur" cx="45%" cy="30%" r="72%"><stop stop-color="#55535b"/><stop offset=".72" stop-color="#373640"/><stop offset="1" stop-color="#25252e"/></radialGradient></defs>
@@ -124,4 +125,4 @@ main.seeking article{top:12%;padding:0 12px}
 <div id="spotify"><div id="mount"></div></div>
 </section></div>
 <dialog aria-labelledby="title"><button id="close" aria-label="Cerrar">×</button><div id="stamp"></div><small id="number"></small><h2 id="title"></h2><p id="note"></p><button class="cta" id="next"></button><div id="instructions"></div></dialog>
-<script src="garden.js?v=6"></script></html>
+<script src="garden.js?v=7"></script></html>
