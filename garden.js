@@ -1,0 +1,53 @@
+const $=s=>document.querySelector(s), put=(s,h)=>$(s).innerHTML=h
+let seed=112,rand=()=> (seed=seed*16807%2147483647)/2147483647
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+put('#clouds',many(32,()=>`<ellipse cx="${rand()*1450}" cy="${150+rand()*360}" rx="${20+rand()*135}" ry="${1+rand()*4}" fill="#fff3c6" opacity=".24"/>`))
+put('#water',many(170,()=>`<ellipse cx="${980+(rand()-.5)*rand()*650}" cy="${622+rand()*160}" rx="${rand()*38}" ry="${rand()*2}" fill="#fff3b1" opacity=".72"/>`))
+put('#tower','<path d="M-4 -176L0 -242L4 -176Z"/>'+many(4,i=>`<g transform="translate(0 ${-i*50}) scale(${1-i*.13} 1)"><path d="M-56 4V-40H56V4M-113 -59Q-58 -31 0 -85Q55 -32 113 -59Q95 -32 65 -31H-65Q-96 -32 -113 -59"/>${many(5,j=>`<rect x="${j*20-44}" y="-29" width="9" height="22" fill="#ffbd7c"/>`)}</g>`))
+put('#bloom',many(135,()=>{let x=1060+rand()*400,y=95-(x-1110)*.26+(rand()-.5)*115;return `<g transform="translate(${x} ${y}) scale(${.3+rand()})" fill="${['#802f4b','#bd4458','#ee827b','#ffb88e'][Math.floor(rand()*4)]}">${many(5,k=>`<ellipse cy="-8" rx="6" ry="9" transform="rotate(${72*k})"/>`)}<circle r="3" fill="#ffce87"/></g>`}))
+function garden(){
+let w=innerWidth,h=$('main').offsetHeight
+put('#flowers',many(w<750?25:55,i=>{
+let side=i%2?1:-1,dx=rand()**1.7*.48,x=w*(side>0?1-dx:dx),l=(.11+rand()*.32)*h*(1-dx*1.95),a=rand()*40-20,s=(w<750?.48:.75)*(.55+rand()*.85),pink=rand()>.5
+return `<g transform="translate(${x} ${h+20}) rotate(${a})"><g class="flower" style="animation-delay:-${rand()*5}s"><path d="M0 0Q-12 ${-l*.5} 0 ${-l}" stroke="#294047" stroke-width="4" fill="none"/>${many(5,j=>`<path transform="translate(-5 ${-l*.15*j}) scale(${j%2?1:-1} 1)" d="M0 0Q-12 -46 -52 -80Q-21 -28 0 0" fill="${j%2?'#25414a':'#41605b'}"/>`)}<g transform="translate(0 ${-l}) scale(${s})">${many(4,k=>`<g transform="translate(0 ${-k*5}) scale(${1-k*.15})" fill="${(pink?['#9a2044','#d7455d','#ff8279','#ffc0a1']:['#771d40','#aa2246','#e14258','#ff7267'])[k]}">${many(11,j=>`<path transform="rotate(${j*14-70}) scale(1 ${.74+rand()*.34})" d="M0 5Q-20 -24 -13 -41L-9 -39L-6 -46L-3 -41L1 -48L4 -43L9 -47L12 -42L15 -44Q17 -16 0 5"/>`)}</g>`)}<path fill="#34524a" d="M0 17L-21 -6L-5 0L0 -9L5 0L21 -6Z"/></g></g></g>`}))
+}
+const notes=[
+['✿','Los claveles','Me dijiste que te gustan las flores, así que hoy me puse a sembrar claveles con lo poquito que sé de programación jajajaja, estos sí te van a durar c:'],
+['☂','Un poquito de lluvia','Me contaste que te gusta la lluvia pero que te enfermas, así que te traje una que puedes tocar sin mojarte, cuando cierres este papelito prueba pasando el dedito por la pantalla ^^'],
+['♡','El famoso papelito','Antes anotaba lo que quería decirte porque al verte se me olvidaba todo, y mira, ahora hasta les hice una página a mis papelitos jajajaja'],
+['✧','¿Un café, Mily?','Me gustaría invitarte a tomar un cafecito y ver el atardecer contigo, tengo ganas de escuchar tus historias y contarte las mías, ¿escogemos un día que nos quede bien a los dos?']]
+let index=0,d=$('dialog'),start=$('#start'),next=$('#next')
+function show(i){
+index=i
+let [icon,title,body]=notes[i]
+$('#stamp').textContent=icon;$('h2').textContent=title;$('#note').textContent=body
+$('#number').textContent=i===3?'Para ti, Mily':'Papelito 0'+(i+1)+' / 03'
+start.textContent=i===3?'Volver a la invitación ♡':'Leer el papelito '+(i+1)+'　→'
+next.textContent=['Abrir el segundo　→','Abrir el tercero　→','Ver la invitación　→','Responder en Instagram ↗'][i]
+put('#reply',i===3?'<button id="copy">Volver a leer los papelitos</button>':'')
+if(i===3)$('#copy').onclick=()=>show(0)
+if(!d.open)d.showModal()
+}
+start.onclick=()=>show(index);$('#close').onclick=()=>d.close()
+next.onclick=()=>index===3?window.open('https://ig.me/m/luis.antonio228','_blank','noopener'):show(index+1)
+let timer;$('#pet').onclick=()=>{clearTimeout(timer);$('#hint').classList.add('show');timer=setTimeout(()=>$('#hint').classList.remove('show'),2300)}
+let song=new Audio();song.preload='none';song.src='https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/05/a6/31/05a631fa-1b1b-34da-8142-d52aeb58eebf/mzaf_13202829663887568334.plus.aac.p.m4a'
+$('#music').title='Escuchar un fragmento de Andrea, Bad Bunny y Buscabulla'
+$('#music').onclick=async()=>{if(!song.paused)return song.pause();try{await song.play()}catch{$('#music').textContent='Andrea en Apple Music ↗';$('#music').onclick=()=>$('footer a').click()}}
+song.onplaying=()=>$('#play').textContent='Ⅱ';song.onpause=()=>$('#play').textContent='▶'
+const canvas=$('#rain'),ctx=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+let wet=!reduce,rings=[],drops=Array.from({length:95},()=>[rand(),rand(),rand()])
+function resize(){canvas.width=innerWidth;canvas.height=$('main').offsetHeight;garden()}
+resize();addEventListener('resize',resize)
+let weather=$('#weather')
+function label(){weather.setAttribute('aria-pressed',wet);weather.textContent=wet?'☂　Lluvia':'☀　Sin lluvia'}
+label();weather.onclick=()=>{wet=!wet;label();if(wet)draw()}
+let last=0;function touch(e){if(wet&&performance.now()-last>60){last=performance.now();rings.push([e.clientX,e.clientY+scrollY,0])}}
+addEventListener('pointermove',touch);addEventListener('pointerdown',touch)
+function draw(){
+let w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);if(!wet)return
+ctx.strokeStyle='#fff6d9';ctx.lineWidth=1
+for(let p of drops){let x=p[0]*w,y=p[1]*h;ctx.globalAlpha=.14+p[2]*.24;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-2,y+8+p[2]*9);ctx.stroke();p[0]=(p[0]+1-.6/w)%1;p[1]=(p[1]+(2+p[2]*4)/h)%1}
+for(let p of rings){ctx.globalAlpha=1-p[2]/46;ctx.beginPath();ctx.ellipse(p[0],p[1],p[2],p[2]*.5,0,0,7);ctx.stroke();p[2]++}
+rings=rings.filter(p=>p[2]<46);requestAnimationFrame(draw)}
+draw()

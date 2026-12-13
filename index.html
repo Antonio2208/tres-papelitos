@@ -1,0 +1,42 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Un jardín para Mily</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#231c35;color:#502537;font:16px Georgia,serif}main{height:100svh;min-height:600px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#ba8fa7,#ffbc95 35%,#ffda99 60%,#c47874 83%,#38233b)}svg,canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#land{width:max(100%,130vh);left:auto}header,footer{position:absolute;left:5%;right:5%;display:flex;align-items:center;justify-content:space-between;z-index:3}header{top:5%}footer{bottom:4%;color:#fff2cf;font:14px system-ui}button,a{cursor:pointer;color:inherit}button{font:inherit;border:none;background:none}button:focus-visible,a:focus-visible{outline:3px solid white}header button{border:1px solid #74334266;border-radius:40px;padding:11px 16px;font:14px system-ui;background:#fff0d744;backdrop-filter:blur(8px)}#music{display:flex;gap:10px;align-items:center}#music span{font-size:16px}article{position:absolute;left:10%;top:26%;text-align:center;width:39%;z-index:2}small{font:600 11px system-ui;letter-spacing:4px;text-transform:uppercase}h1{font-size:clamp(60px,7.3vw,130px);letter-spacing:-.06em;line-height:.94;margin:22px 0;font-weight:400}i{color:#932f46}p{line-height:1.5;font-size:19px}button.cta{background:#742638;color:#fff4d8;padding:16px 25px;border-radius:50px;font:600 15px system-ui;box-shadow:0 6px 20px #6c2a3938;transition:.3s}button.cta:hover{transform:translateY(-3px);background:#932f46}#pet{position:absolute;bottom:8%;right:17%;width:clamp(130px,17vw,290px);aspect-ratio:1;height:auto;z-index:1}#pet svg{overflow:visible}#hint{position:absolute;bottom:calc(9% + clamp(130px,17vw,290px));right:17%;font:italic 16px Georgia;background:#fff1d7;padding:10px 18px;border-radius:25px 25px 0 25px;opacity:0;transition:.4s}#hint.show{opacity:1}
+dialog{border:none;width:min(88%,430px);background:#fff2d8;color:#522639;padding:40px 28px 34px;border-radius:5px;text-align:center;outline:1px solid #bd815e80;outline-offset:-10px;box-shadow:0 22px 80px #28102355}dialog[open]{animation:open .4s ease-out}dialog::backdrop{background:#28132d73;backdrop-filter:blur(5px)}h2{font-size:36px;font-weight:normal;letter-spacing:-1px;margin:16px 0}#close{position:absolute;right:14px;top:10px;font-size:28px}#stamp{color:#b34a4b;font-size:40px;margin-bottom:12px}#sig{font-style:italic;font-size:18px}#reply{margin-top:14px;font:14px system-ui}#copy{display:block;margin:14px auto 0;text-decoration:underline}#flowers{z-index:1}#rain{z-index:2}.flower{animation:sway 5s ease-in-out infinite alternate;transform-origin:0 0}.tail{animation:sway 2.4s infinite alternate;transform-origin:150px 175px}.blink{transform-origin:0 87px;animation:blink 5s infinite} @keyframes blink{0%,96%,100%{transform:scaleY(1)}98%{transform:scaleY(.05)}}@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}@keyframes open{from{opacity:0;transform:translateY(30px) rotate(-4deg)}}@media(max-width:740px){#land{width:154%;height:74%;top:26%;right:-6%}article{top:16%;width:100%;left:0}h1{font-size:clamp(56px,15vw,82px);margin:14px 0}p{font-size:17px;margin:14px auto}header{top:3%}header button{font-size:12px;padding:9px 12px}footer{font-size:12px}#pet{right:21%;bottom:7%;width:125px}#hint{bottom:calc(8% + 125px);right:18%}small{font-size:10px}button.cta{padding:13px 19px}#sig{font-size:15px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<main>
+<svg id="land" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<radialGradient id="glow"><stop stop-color="#fff9bc"/><stop offset="1" stop-color="#ffce77" stop-opacity="0"/></radialGradient>
+<linearGradient id="lake" x2="0" y2="1"><stop stop-color="#ffcc94"/><stop offset="1" stop-color="#9b647a"/></linearGradient>
+<linearGradient id="fade" x2="0" y2="1"><stop stop-color="#39213b" stop-opacity="0"/><stop offset="1" stop-color="#22182e"/></linearGradient>
+<filter id="texture"><feTurbulence baseFrequency=".52" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<circle cx="978" cy="382" r="330" fill="url(#glow)"/><circle cx="978" cy="382" r="105" fill="#fff6c4"/>
+<g id="clouds"/><g stroke="#8a4950" stroke-width="3" fill="none"><path d="M795 303q14-6 23 5 5-14 22-15M847 263q12-4 19 4 5-10 18-11M778 267q9-4 14 4 4-9 15-10"/></g>
+<path fill="#e69878" d="M0 480Q115 365 228 507T475 530T725 490L852 420Q903 417 992 487L1130 405L1255 482L1440 336V700H0"/>
+<path fill="#bf7372" d="M0 465Q175 537 305 610T679 575Q783 456 875 514T1095 495T1440 391V650H0"/>
+<path fill="#915970" d="M0 520Q154 534 267 609L475 647Q709 525 815 573T1035 579L1440 418V680H0"/>
+<path fill="url(#lake)" d="M0 621H1440V900H0z"/><g id="water"/>
+<g fill="#61374f"><path d="M940 627Q1030 595 1083 563L1303 534L1440 409V675Z"/><g id="tower" transform="translate(1210 570)"/></g>
+<path fill="#40233e" d="M0 569Q165 601 250 691T590 770Q830 830 1010 747T1440 633V900H0"/>
+<path fill="#382138" d="M1440 0H1360Q1270 74 1120 95L1020 86L1118 107L1055 167L1150 108Q1228 99 1316 70L1257 143L1154 197L1265 156L1361 78L1440 51Z"/>
+<g id="bloom"/><rect width="100%" height="100%" opacity=".085" filter="url(#texture)"/>
+<rect y="736" width="1440" height="164" fill="url(#fade)"/></svg>
+<svg id="flowers"></svg>
+<header><button id="music"><span id="play">▶</span> Andrea · Bad Bunny</button><button id="weather" aria-pressed="true">☂　Lluvia</button></header>
+<article><small>✧　 Para Mily　 ✧</small><h1>Un jardín<br><i>de papel</i></h1><p>Te dejé tres papelitos entre los claveles,<br>la pequeña de aquí sabe dónde están</p><button class="cta" id="start">Abrir el primer papelito　→</button></article>
+<button id="pet" aria-label="Acariciar a la gatita"><svg viewBox="0 0 220 220">
+<defs><radialGradient id="fur" cx="45%" cy="30%" r="72%"><stop stop-color="#55535b"/><stop offset=".72" stop-color="#373640"/><stop offset="1" stop-color="#25252e"/></radialGradient></defs>
+<path class="tail" d="M130 178Q206 217 200 137Q198 114 182 118" stroke="#37353e" fill="none" stroke-width="22" stroke-linecap="round"/>
+<path fill="url(#fur)" d="M42 194Q21 162 60 102L125 90Q192 173 150 195Z"/>
+
+<path fill="url(#fur)" d="M36 72L31 17Q33 7 73 40Q95 34 114 40Q154 5 154 21L150 74Q169 126 94 129Q20 126 36 72Z"/>
+<path fill="#66535d" d="M43 54L39 29L61 45M125 46L146 29L143 55"/>
+<g class="blink" fill="#c3c478"><ellipse cx="65" cy="85" rx="10" ry="12"/><ellipse cx="122" cy="85" rx="10" ry="12"/><g fill="#181921"><ellipse cx="66" cy="84" rx="2.6" ry="10"/><ellipse cx="123" cy="84" rx="2.6" ry="10"/></g><circle cx="68" cy="80" r="2" fill="#eee6b0"/><circle cx="125" cy="80" r="2" fill="#eee6b0"/></g>
+<path fill="#17181e" d="M87 99Q93 96 100 99L94 105Z"/><path stroke="#918993" fill="none" d="M53 103L12 95M52 108L11 111M133 103L175 95M133 109L173 114M84 107Q89 113 94 105Q99 113 104 107"/>
+<path stroke="#ae364a" stroke-width="8" fill="none" d="M58 122Q90 139 134 121"/><circle fill="#ffc75e" cx="93" cy="136" r="8"/><g fill="#45434c"><ellipse cx="71" cy="191" rx="18" ry="9"/><ellipse cx="117" cy="191" rx="18" ry="9"/></g></svg></button><div id="hint" role="status">Miau, por aquí ♡</div>
+<canvas id="rain"></canvas>
+<footer><span id="sig">Con cariño, Antonio</span><a href="https://music.apple.com/ec/album/andrea/1622045624?i=1622046232" target="_blank" rel="noopener">Apple Music ↗</a></footer>
+</main>
+<dialog><button id="close" aria-label="Cerrar">×</button><div id="stamp"></div><small id="number"></small><h2></h2><p id="note"></p><button class="cta" id="next"></button><div id="reply"></div></dialog>
+<script src="garden.js"></script></html>
