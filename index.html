@@ -38,6 +38,37 @@ body:has(#welcome:not([hidden])){overflow:hidden}
 @media(max-width:740px){#land{width:154%}#pet{bottom:1%}article{top:13%}#hint{bottom:calc(2% + 125px)}#signature{font-size:15px}}
 @media(max-height:750px){article{top:15%}h1{font-size:52px;margin:10px auto}article p{margin:10px auto;font-size:16px}#pet{width:106px}#unwrap{gap:10px}.envelope{width:min(60vw,250px);margin:23px 0 13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+[hidden]{display:none!important}
+main.seeking article{top:20%}
+.seeking h1{font-size:clamp(48px,6vw,90px);margin:16px auto}
+.seeking article p{max-width:23em;margin:12px auto;text-wrap:balance}
+#help{font:600 14px system-ui;text-decoration:underline;text-underline-offset:4px;padding:11px 18px;background:#fff0d9b8;border-radius:30px}
+.spot{position:absolute;z-index:4;width:92px;height:92px;transform:translate(-50%,-50%);display:grid;place-items:center}
+#drop{left:15%;top:81%}
+#sun{left:calc(100% - max(32.083%,33.6875vh));top:42.44%}
+.token{display:grid;place-items:center;position:relative;background:#fff2cd;color:#812c45;font:24px Georgia;width:42px;height:42px;border-radius:50%;box-shadow:0 3px 12px #51203855,0 0 0 3px #ffebb577;animation:float 2s ease-in-out infinite alternate}
+#drop .token{border-radius:50% 0 50% 50%;transform:rotate(-45deg);background:#c8e5e3;color:#21435a}
+#drop .token span{transform:rotate(45deg)}
+#pet .token{position:absolute;right:0;top:12%}
+.token:after{content:"";position:absolute;inset:-8px;border:2px solid #fff8da;border-radius:50%;animation:ripple 2s infinite}
+@keyframes float{to{translate:0 -6px}}
+@keyframes ripple{to{transform:scale(1.55);opacity:0}}
+.found .token{animation:none;width:44px;height:34px;border-radius:4px!important;background:#ffebbf!important;color:#812c45!important;transform:none!important;font:italic bold 18px Georgia}
+.found .token:after{display:none}
+.guide .token{outline:4px solid #923349;box-shadow:0 0 0 12px #fff4baaf;animation:none}
+#instructions{font:italic 16px Georgia;color:#7c3b46;margin-top:14px}
+@media(max-width:740px){
+main.seeking article{top:12%;padding:0 12px}
+.seeking h1{font-size:clamp(36px,6.5svh,54px);margin:8px auto}
+.seeking h1 br{display:none}
+.seeking h1 i:before{content:" "}
+.seeking article p{margin:6px auto;font-size:16px;line-height:1.32}
+#sun{left:56.59%;top:57.41%}
+#drop{left:18%;top:79%}
+#pet .token{right:-8%;top:13%}
+}
+@media(max-width:360px),(max-height:640px){.seeking h1{font-size:32px}.seeking article p{font-size:15px}#help{padding:8px 14px}}
 </style>
 <section id="welcome" aria-label="Una sorpresa para Mildred">
 <div id="petals" aria-hidden="true"></div>
@@ -72,7 +103,9 @@ body:has(#welcome:not([hidden])){overflow:hidden}
 <rect y="736" width="1440" height="164" fill="url(#fade)"/></svg>
 <svg id="flowers"></svg>
 <header><span id="signature">Con cariño, Antonio</span><button id="weather" aria-pressed="true">☂　Lluvia</button></header>
-<article><small>✧　 Para Mildred　 ✧</small><h1>Un jardín<br><i>de papel</i></h1><p>Te dejé tres papelitos entre los claveles,<br>la pequeña de aquí sabe dónde están</p><button class="cta" id="start">Abrir el primer papelito　→</button></article>
+<article><small>✧　 Para Mildred　 ✧</small><h1>Un jardín<br><i>de papel</i></h1><p>Escondí tres papelitos en el jardín,<br>la pequeña de aquí sabe dónde están</p><button class="cta" id="start">Abrir el primer papelito　→</button><button hidden id="help">Dame otra pista</button></article>
+<button hidden id="drop" class="spot" aria-label="Gota entre los claveles"><span class="token"><span>✧</span></span></button>
+<button hidden id="sun" class="spot" aria-label="Corazón del sol"><span class="token">♡</span></button>
 <button id="pet" aria-label="Acariciar a la gatita"><svg viewBox="0 0 220 220">
 <defs><radialGradient id="fur" cx="45%" cy="30%" r="72%"><stop stop-color="#55535b"/><stop offset=".72" stop-color="#373640"/><stop offset="1" stop-color="#25252e"/></radialGradient></defs>
 <path class="tail" d="M130 178Q206 217 200 137Q198 114 182 118" stroke="#37353e" fill="none" stroke-width="22" stroke-linecap="round"/>
@@ -90,5 +123,5 @@ body:has(#welcome:not([hidden])){overflow:hidden}
 <div id="tip" role="status">Si no escuchas Andrea, toca ▶ en Spotify</div>
 <div id="spotify"><div id="mount"></div></div>
 </section></div>
-<dialog><button id="close" aria-label="Cerrar">×</button><div id="stamp"></div><small id="number"></small><h2></h2><p id="note"></p><button class="cta" id="next"></button><div id="reply"></div></dialog>
-<script src="garden.js?v=5"></script></html>
+<dialog aria-labelledby="title"><button id="close" aria-label="Cerrar">×</button><div id="stamp"></div><small id="number"></small><h2 id="title"></h2><p id="note"></p><button class="cta" id="next"></button><div id="instructions"></div></dialog>
+<script src="garden.js?v=6"></script></html>

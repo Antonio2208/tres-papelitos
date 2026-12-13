@@ -16,21 +16,82 @@ const notes=[
 ['☂','Un poquito de lluvia','Me contaste que te gusta la lluvia pero que te enfermas, así que te traje una que puedes tocar sin mojarte, cuando cierres este papelito prueba pasando el dedito por la pantalla ^^'],
 ['♡','El famoso papelito','Antes anotaba lo que quería decirte porque al verte se me olvidaba todo, y mira, ahora hasta les hice una página a mis papelitos jajajaja'],
 ['✧','¿Un café, corazón?','Me gustaría invitarte a tomar un cafecito y ver el atardecer contigo, tengo ganas de escuchar tus historias y contarte las mías, ¿escogemos un día que nos quede bien a los dos?']]
-let index=0,d=$('dialog'),start=$('#start'),next=$('#next')
-function show(i){
-index=i
-let [icon,title,body]=notes[i]
-$('#stamp').textContent=icon;$('h2').textContent=title;$('#note').textContent=body
-$('#number').textContent=i===3?'Para ti, corazón':'Papelito 0'+(i+1)+' / 03'
-start.textContent=i===3?'Volver a la invitación ♡':'Leer el papelito '+(i+1)+'　→'
-next.textContent=['Abrir el segundo　→','Abrir el tercero　→','Ver la invitación　→','Responder en Instagram ↗'][i]
-put('#reply',i===3?'<button id="copy">Volver a leer los papelitos</button>':'')
-if(i===3)$('#copy').onclick=()=>show(0)
-if(!d.open)d.showModal()
+const d=$('dialog'),start=$('#start'),next=$('#next'),help=$('#help'),pet=$('#pet')
+const places=[start,$('#drop'),pet,$('#sun')]
+const clues=[
+ '',
+ 'Una gotita se escondió entre los claveles, ¿la encuentras?',
+ 'La pequeña guardiana tiene el último papelito, dale una caricia',
+ 'Queda una sorpresa donde se esconde el sol al atardecer',
+ 'Ya los encontraste todos, toca cada papelito para volver a leerlo'
+]
+const tips=['','Toca la gotita celeste abajo a la izquierda','Toca a la gatita gris','Toca el corazón que brilla en el sol']
+const progress=$('article small'),description=$('article p')
+description.setAttribute('aria-live','polite')
+const key='jardin-sorpresa-completa-v1'
+let step=0,index=0,timer
+try{if(localStorage.getItem(key)==='yes')step=4}catch{}
+pet.insertAdjacentHTML('beforeend','<span class="token" hidden aria-hidden="true">✧</span>')
+function render(){
+ if(!step)return
+ const all=step===4
+ $('main').classList.add('seeking')
+ progress.textContent=all?'✧　Para Mildred　✧':step===3?'✧　3 de 3 · Una invitación　✧':step+' de 3　·　Busca el siguiente'
+ description.textContent=clues[step]
+ start.hidden=!all
+ start.textContent='1 · Los claveles'
+ help.hidden=all
+ places.forEach((place,i)=>{
+  place.classList.remove('guide')
+  if(!i)return
+  const active=all||step===i
+  if(i!==2)place.hidden=!active
+  const mark=place.querySelector('.token')
+  mark.hidden=!active
+  if(all){
+   place.classList.add('found')
+   mark.textContent=i===3?'♡':String(i+1)
+   place.setAttribute('aria-label',i===3?'Volver a ver la invitación':'Papelito '+(i+1)+', '+notes[i][1])
+  }else if(i===2)place.setAttribute('aria-label',active?'Acariciar a la gatita y leer su papelito':'Acariciar a la gatita')
+ })
 }
-start.onclick=()=>show(index);$('#close').onclick=()=>d.close()
-next.onclick=()=>index===3?window.open('https://ig.me/m/luis.antonio228','_blank','noopener'):show(index+1)
-let timer;$('#pet').onclick=()=>{clearTimeout(timer);$('#hint').classList.add('show');timer=setTimeout(()=>$('#hint').classList.remove('show'),2300)}
+function show(i){
+ if(d.open||(step!==4&&step!==i))return
+ index=i
+ const [icon,title,body]=notes[i]
+ $('#stamp').textContent=icon;$('h2').textContent=title;$('#note').textContent=body
+ $('#number').textContent=i===3?'Para ti, corazón':'Papelito 0'+(i+1)+' / 03'
+ next.textContent=i===3?'Responder en Instagram ↗':'Cerrar el papelito'
+ $('#instructions').textContent=i===3?'Cierra con la × para ver todos tus papelitos':step===4?'':'Al cerrar aparecerá una pista en el jardín'
+ d.showModal()
+}
+d.addEventListener('close',()=>{
+ if(step===index){
+  step++
+  if(step===4){try{localStorage.setItem(key,'yes')}catch{}}
+  render()
+  ;(step===4?start:help).focus({preventScroll:true})
+ }
+})
+$('#close').onclick=()=>d.close()
+next.onclick=()=>index===3?window.open('https://ig.me/m/luis.antonio228','_blank','noopener'):d.close()
+help.onclick=()=>{
+ if(step<1||step>3)return
+ description.textContent=tips[step]
+ places[step].classList.add('guide')
+}
+places.forEach((place,i)=>place.onclick=()=>{
+ if(i===2&&step!==2&&step!==4){
+  clearTimeout(timer)
+  $('#hint').textContent=['Miau, abre el primero ♡','Busca la gotita celeste ♡','','Mira el sol ♡'][step]
+  $('#hint').classList.add('show')
+  timer=setTimeout(()=>$('#hint').classList.remove('show'),2300)
+  return
+ }
+ $('#hint').classList.remove('show')
+ show(i)
+})
+render()
 const canvas=$('#rain'),ctx=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
 let wet=!reduce,rings=[],drops=Array.from({length:95},()=>[rand(),rand(),rand()])
 function resize(){canvas.width=innerWidth;canvas.height=$('main').offsetHeight;garden()}
