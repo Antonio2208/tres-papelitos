@@ -15,13 +15,13 @@ const notes=[
 ['✿','Los claveles','Me dijiste que te gustan las flores, así que hoy me puse a sembrar claveles con lo poquito que sé de programación jajajaja, estos sí te van a durar c:'],
 ['☂','Un poquito de lluvia','Me contaste que te gusta la lluvia pero que te enfermas, así que te traje una que puedes tocar sin mojarte, cuando cierres este papelito prueba pasando el dedito por la pantalla ^^'],
 ['♡','El famoso papelito','Antes anotaba lo que quería decirte porque al verte se me olvidaba todo, y mira, ahora hasta les hice una página a mis papelitos jajajaja'],
-['✧','¿Un café, Mily?','Me gustaría invitarte a tomar un cafecito y ver el atardecer contigo, tengo ganas de escuchar tus historias y contarte las mías, ¿escogemos un día que nos quede bien a los dos?']]
+['✧','¿Un café, corazón?','Me gustaría invitarte a tomar un cafecito y ver el atardecer contigo, tengo ganas de escuchar tus historias y contarte las mías, ¿escogemos un día que nos quede bien a los dos?']]
 let index=0,d=$('dialog'),start=$('#start'),next=$('#next')
 function show(i){
 index=i
 let [icon,title,body]=notes[i]
 $('#stamp').textContent=icon;$('h2').textContent=title;$('#note').textContent=body
-$('#number').textContent=i===3?'Para ti, Mily':'Papelito 0'+(i+1)+' / 03'
+$('#number').textContent=i===3?'Para ti, corazón':'Papelito 0'+(i+1)+' / 03'
 start.textContent=i===3?'Volver a la invitación ♡':'Leer el papelito '+(i+1)+'　→'
 next.textContent=['Abrir el segundo　→','Abrir el tercero　→','Ver la invitación　→','Responder en Instagram ↗'][i]
 put('#reply',i===3?'<button id="copy">Volver a leer los papelitos</button>':'')
