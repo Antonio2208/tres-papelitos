@@ -28,9 +28,11 @@ const clues=[
 const tips=['','Toca la gotita celeste abajo a la izquierda','Toca la estrella a la derecha de la gatita','Toca el corazón que brilla en el sol']
 const progress=$('article small'),description=$('article p')
 description.setAttribute('aria-live','polite')
-const key='jardin-sorpresa-completa-v1'
 let step=0,index=0,timer
-try{if(localStorage.getItem(key)==='yes')step=4}catch{}
+// Start fresh even when the browser restores a previous visit from its page cache.
+window.addEventListener('pageshow',event=>{
+ if(event.persisted && opened)location.reload()
+})
 function render(){
  if(!step)return
  const all=step===4
@@ -67,7 +69,6 @@ function show(i){
 d.addEventListener('close',()=>{
  if(step===index){
   step++
-  if(step===4){try{localStorage.setItem(key,'yes')}catch{}}
   render()
   ;(step===4?start:help).focus({preventScroll:true})
  }
@@ -107,7 +108,8 @@ rings=rings.filter(p=>p[2]<46);requestAnimationFrame(draw)}
 draw()
 
 const welcome=$('#welcome'),tip=$('#tip'),mount=$('#spotify')
-let controller,opened=false,wantsMusic=false
+const startSeconds=30
+let controller,opened=false,wantsMusic=false,checkedStart=false
 put('#petals',many(22,()=>`<b style="left:${rand()*100}%;animation-duration:${7+rand()*8}s;animation-delay:-${rand()*15}s"></b>`))
 function attempt(){
  if(!wantsMusic||!controller)return
@@ -115,16 +117,24 @@ function attempt(){
 }
 function fallback(){
  if(controller||mount.querySelector('iframe'))return
- put('#spotify','<iframe title="Andrea en Spotify" src="https://open.spotify.com/embed/track/44XjoNvtwevktFKjvVe1vH" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>')
+ put('#spotify','<iframe title="Andrea en Spotify" src="https://open.spotify.com/embed/track/44XjoNvtwevktFKjvVe1vH?t=30" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>')
 }
 window.onSpotifyIframeApiReady=api=>{
  if(!$('#mount'))return
  try{
- api.createController($('#mount'),{width:'100%',height:80,uri:'spotify:track:44XjoNvtwevktFKjvVe1vH'},player=>{
+ api.createController($('#mount'),{width:'100%',height:80,startAt:startSeconds,uri:'spotify:track:44XjoNvtwevktFKjvVe1vH'},player=>{
  controller=player
  player.addListener('ready',()=>{if(opened)attempt()})
  player.addListener('playback_update',event=>{
  if(!opened)return
+ const {duration,position,isPaused,isBuffering}=event.data
+ if(!checkedStart&&!isPaused&&!isBuffering&&duration>0){
+  checkedStart=true
+  // Leave limited previews alone and respect any later manual seeking.
+  if(duration>60000&&position<5000){
+   try{player.seek(startSeconds)}catch{}
+  }
+ }
  if(!event.data.isPaused){wantsMusic=false;tip.textContent='♫　Andrea · Bad Bunny y Buscabulla'}
  else tip.textContent='Toca ▶ en Spotify para escuchar Andrea'
  })
