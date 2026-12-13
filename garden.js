@@ -31,10 +31,6 @@ if(!d.open)d.showModal()
 start.onclick=()=>show(index);$('#close').onclick=()=>d.close()
 next.onclick=()=>index===3?window.open('https://ig.me/m/luis.antonio228','_blank','noopener'):show(index+1)
 let timer;$('#pet').onclick=()=>{clearTimeout(timer);$('#hint').classList.add('show');timer=setTimeout(()=>$('#hint').classList.remove('show'),2300)}
-let song=new Audio();song.preload='none';song.src='https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/05/a6/31/05a631fa-1b1b-34da-8142-d52aeb58eebf/mzaf_13202829663887568334.plus.aac.p.m4a'
-$('#music').title='Escuchar un fragmento de Andrea, Bad Bunny y Buscabulla'
-$('#music').onclick=async()=>{if(!song.paused)return song.pause();try{await song.play()}catch{$('#music').textContent='Andrea en Apple Music ↗';$('#music').onclick=()=>$('footer a').click()}}
-song.onplaying=()=>$('#play').textContent='Ⅱ';song.onpause=()=>$('#play').textContent='▶'
 const canvas=$('#rain'),ctx=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
 let wet=!reduce,rings=[],drops=Array.from({length:95},()=>[rand(),rand(),rand()])
 function resize(){canvas.width=innerWidth;canvas.height=$('main').offsetHeight;garden()}
