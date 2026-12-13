@@ -2,7 +2,55 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#231c35;color:#502537;font:16px Georgia,serif}main{height:100svh;min-height:600px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#ba8fa7,#ffbc95 35%,#ffda99 60%,#c47874 83%,#38233b)}svg,canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#land{width:max(100%,130vh);left:auto}header,footer{position:absolute;left:5%;right:5%;display:flex;align-items:center;justify-content:space-between;z-index:3}header{top:5%}footer{bottom:4%;color:#fff2cf;font:14px system-ui}button,a{cursor:pointer;color:inherit}button{font:inherit;border:none;background:none}button:focus-visible,a:focus-visible{outline:3px solid white}header button,header a{text-decoration:none;border:1px solid #74334266;border-radius:40px;padding:11px 16px;font:14px system-ui;background:#fff0d744;backdrop-filter:blur(8px)}#music{display:flex;gap:10px;align-items:center}#music span{font-size:16px}article{position:absolute;left:10%;top:26%;text-align:center;width:39%;z-index:2}small{font:600 11px system-ui;letter-spacing:4px;text-transform:uppercase}h1{font-size:clamp(60px,7.3vw,130px);letter-spacing:-.06em;line-height:.94;margin:22px 0;font-weight:400}i{color:#932f46}p{line-height:1.5;font-size:19px}button.cta{background:#742638;color:#fff4d8;padding:16px 25px;border-radius:50px;font:600 15px system-ui;box-shadow:0 6px 20px #6c2a3938;transition:.3s}button.cta:hover{transform:translateY(-3px);background:#932f46}#pet{position:absolute;bottom:8%;right:17%;width:clamp(130px,17vw,290px);aspect-ratio:1;height:auto;z-index:1}#pet svg{overflow:visible}#hint{position:absolute;bottom:calc(9% + clamp(130px,17vw,290px));right:17%;font:italic 16px Georgia;background:#fff1d7;padding:10px 18px;border-radius:25px 25px 0 25px;opacity:0;transition:.4s}#hint.show{opacity:1}
 dialog{border:none;width:min(88%,430px);background:#fff2d8;color:#522639;padding:40px 28px 34px;border-radius:5px;text-align:center;outline:1px solid #bd815e80;outline-offset:-10px;box-shadow:0 22px 80px #28102355}dialog[open]{animation:open .4s ease-out}dialog::backdrop{background:#28132d73;backdrop-filter:blur(5px)}h2{font-size:36px;font-weight:normal;letter-spacing:-1px;margin:16px 0}#close{position:absolute;right:14px;top:10px;font-size:28px}#stamp{color:#b34a4b;font-size:40px;margin-bottom:12px}#sig{font-style:italic;font-size:18px}#reply{margin-top:14px;font:14px system-ui}#copy{display:block;margin:14px auto 0;text-decoration:underline}#flowers{z-index:1}#rain{z-index:2}.flower{animation:sway 5s ease-in-out infinite alternate;transform-origin:0 0}.tail{animation:sway 2.4s infinite alternate;transform-origin:150px 175px}.blink{transform-origin:0 87px;animation:blink 5s infinite} @keyframes blink{0%,96%,100%{transform:scaleY(1)}98%{transform:scaleY(.05)}}@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}@keyframes open{from{opacity:0;transform:translateY(30px) rotate(-4deg)}}@media(max-width:740px){#land{width:154%;height:74%;top:26%;right:-6%}article{top:16%;width:100%;left:0}h1{font-size:clamp(56px,15vw,82px);margin:14px 0}p{font-size:17px;margin:14px auto}header{top:3%}header button,header a{text-decoration:none;font-size:12px;padding:9px 12px}footer{font-size:12px}#pet{right:21%;bottom:7%;width:125px}#hint{bottom:calc(8% + 125px);right:18%}small{font-size:10px}button.cta{padding:13px 19px}#sig{font-size:15px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+#signature{font-style:italic;font-size:17px}
+main{height:calc(100svh - 118px - env(safe-area-inset-bottom));min-height:490px}
+#land{width:max(100%,105vh)}
+#player{background:#231c35;color:#ffeacf;text-align:center;padding:0 12px calc(8px + env(safe-area-inset-bottom));font:13px/30px system-ui}
+#spotify{height:80px;max-width:460px;margin:auto}
+#spotify iframe{border:0;display:block;width:100%;height:80px;border-radius:12px}
+#welcome{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:safe center;overflow:auto;background:radial-gradient(ellipse at center,#ffedbd 0%,#ffcfac 44%,#d89192 80%,#a26981);transition:opacity .65s .65s;padding:30px 0}
+#welcome[hidden]{display:none}
+body:has(#welcome:not([hidden])){overflow:hidden}
+#unwrap{position:relative;display:grid;justify-items:center;gap:17px;width:min(94%,480px);padding:12px 0;perspective:900px}
+.thought{display:block;font:italic clamp(26px,4.2vh,38px)/1.18 Georgia;max-width:15em;text-wrap:balance}
+.envelope{display:block;position:relative;width:min(69vw,310px);aspect-ratio:1.62;margin:34px 0 15px;background:#b36150;border-radius:6px;box-shadow:0 22px 40px #77334745;transform:rotate(-5deg);transition:transform .6s}
+.letter{position:absolute;inset:6% 5%;background:#fff4d8;padding-top:12%;font:italic 30px Georgia;color:#833445;transition:transform .5s .34s;outline:1px solid #e2bb89;outline-offset:-7px}
+.envelope:before,.envelope:after,.lid{content:"";position:absolute;inset:0;border-radius:5px}
+.envelope:before{background:linear-gradient(100deg,#f6b792,#facbaa);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);z-index:1}
+.envelope:after{background:linear-gradient(#ffe7c0,#ffd0ad);clip-path:polygon(0 100%,50% 44%,100% 100%);z-index:2}
+.lid{background:linear-gradient(#fff0cf,#f3b792);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;z-index:3;transition:transform .55s}
+.wax{position:absolute;top:53%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(#b53d4e,#87243b);border:3px double #eb9380;border-radius:50%;color:#ffe2ad;font-size:26px;line-height:49px;width:55px;z-index:4;box-shadow:0 3px 6px #57213560;transition:opacity .2s}
+.openLabel{font-size:20px;font-style:italic}
+.sound,#silent{font:14px system-ui}
+#silent{position:relative;text-decoration:underline;text-underline-offset:4px;padding:14px}
+#petals{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#petals b{position:absolute;top:-30px;width:13px;height:22px;border-radius:90% 10% 80% 20%;background:linear-gradient(45deg,#b23751,#ff9586);opacity:.62;animation:fall 9s linear infinite}
+@keyframes fall{to{transform:translate(12vw,115vh) rotate(560deg)}}
+#welcome.opening{opacity:0;pointer-events:none}
+.opening .wax{opacity:0}
+.opening .lid{transform:rotateX(180deg);z-index:0}
+.opening .letter{transform:translateY(-50%)}
+.opening .envelope{transform:rotate(0) scale(1.06)}
+.opening .thought,.opening .openLabel,.opening .sound,.opening #silent{opacity:0;transition:opacity .3s}
+.burst{position:absolute;z-index:6;top:50%;left:50%;width:12px;height:20px;border-radius:80% 10%;background:#cb5262;animation:scatter .9s .3s ease-out both}
+@keyframes scatter{from{opacity:0}20%{opacity:1}to{transform:translate(var(--x),var(--y)) rotate(320deg);opacity:0}}
+@media(max-width:740px){#land{width:154%}#pet{bottom:1%}article{top:13%}#hint{bottom:calc(2% + 125px)}#signature{font-size:15px}}
+@media(max-height:750px){article{top:15%}h1{font-size:52px;margin:10px auto}article p{margin:10px auto;font-size:16px}#pet{width:106px}#unwrap{gap:10px}.envelope{width:min(60vw,250px);margin:23px 0 13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<section id="welcome" aria-label="Una sorpresa para Mily">
+<div id="petals" aria-hidden="true"></div>
+<button id="unwrap" aria-label="Abrir mi sorpresa con música">
+<small>✧　Para Mily　✧</small>
+<span class="thought">Hay un pequeño rincón del mundo que hice pensando en ti</span>
+<span class="envelope" aria-hidden="true"><span class="letter">Mily ♡</span><span class="lid"></span><span class="wax">♥</span></span>
+<span class="openLabel">Toca el sobre para abrirlo</span>
+<span class="sound">♫　Con música de Spotify</span>
+</button>
+<button id="silent">Abrir sin música</button>
+</section>
+<div id="experience" inert>
 <main>
 <svg id="land" viewBox="0 0 1440 900" preserveAspectRatio="none">
 <defs>
@@ -23,7 +71,7 @@ dialog{border:none;width:min(88%,430px);background:#fff2d8;color:#522639;padding
 <g id="bloom"/><rect width="100%" height="100%" opacity=".085" filter="url(#texture)"/>
 <rect y="736" width="1440" height="164" fill="url(#fade)"/></svg>
 <svg id="flowers"></svg>
-<header><a id="music" aria-label="Abrir Andrea de Bad Bunny y Buscabulla en Spotify" href="https://open.spotify.com/track/44XjoNvtwevktFKjvVe1vH" target="_blank" rel="noopener noreferrer">♫　Andrea en Spotify ↗</a><button id="weather" aria-pressed="true">☂　Lluvia</button></header>
+<header><span id="signature">Con cariño, Antonio</span><button id="weather" aria-pressed="true">☂　Lluvia</button></header>
 <article><small>✧　 Para Mily　 ✧</small><h1>Un jardín<br><i>de papel</i></h1><p>Te dejé tres papelitos entre los claveles,<br>la pequeña de aquí sabe dónde están</p><button class="cta" id="start">Abrir el primer papelito　→</button></article>
 <button id="pet" aria-label="Acariciar a la gatita"><svg viewBox="0 0 220 220">
 <defs><radialGradient id="fur" cx="45%" cy="30%" r="72%"><stop stop-color="#55535b"/><stop offset=".72" stop-color="#373640"/><stop offset="1" stop-color="#25252e"/></radialGradient></defs>
@@ -36,7 +84,11 @@ dialog{border:none;width:min(88%,430px);background:#fff2d8;color:#522639;padding
 <path fill="#17181e" d="M87 99Q93 96 100 99L94 105Z"/><path stroke="#918993" fill="none" d="M53 103L12 95M52 108L11 111M133 103L175 95M133 109L173 114M84 107Q89 113 94 105Q99 113 104 107"/>
 <path stroke="#ae364a" stroke-width="8" fill="none" d="M58 122Q90 139 134 121"/><circle fill="#ffc75e" cx="93" cy="136" r="8"/><g fill="#45434c"><ellipse cx="71" cy="191" rx="18" ry="9"/><ellipse cx="117" cy="191" rx="18" ry="9"/></g></svg></button><div id="hint" role="status">Miau, por aquí ♡</div>
 <canvas id="rain"></canvas>
-<footer><span id="sig">Con cariño, Antonio</span></footer>
+
 </main>
+<section id="player" aria-label="Andrea de Bad Bunny y Buscabulla">
+<div id="tip" role="status">Si no escuchas Andrea, toca ▶ en Spotify</div>
+<div id="spotify"><div id="mount"></div></div>
+</section></div>
 <dialog><button id="close" aria-label="Cerrar">×</button><div id="stamp"></div><small id="number"></small><h2></h2><p id="note"></p><button class="cta" id="next"></button><div id="reply"></div></dialog>
-<script src="garden.js"></script></html>
+<script src="garden.js?v=4"></script></html>

@@ -47,3 +47,49 @@ for(let p of drops){let x=p[0]*w,y=p[1]*h;ctx.globalAlpha=.14+p[2]*.24;ctx.begin
 for(let p of rings){ctx.globalAlpha=1-p[2]/46;ctx.beginPath();ctx.ellipse(p[0],p[1],p[2],p[2]*.5,0,0,7);ctx.stroke();p[2]++}
 rings=rings.filter(p=>p[2]<46);requestAnimationFrame(draw)}
 draw()
+
+const welcome=$('#welcome'),tip=$('#tip'),mount=$('#spotify')
+let controller,opened=false,wantsMusic=false
+put('#petals',many(22,()=>`<b style="left:${rand()*100}%;animation-duration:${7+rand()*8}s;animation-delay:-${rand()*15}s"></b>`))
+function attempt(){
+ if(!wantsMusic||!controller)return
+ try{controller.play()}catch{tip.textContent='Toca ▶ en Spotify para escuchar Andrea'}
+}
+function fallback(){
+ if(controller||mount.querySelector('iframe'))return
+ put('#spotify','<iframe title="Andrea en Spotify" src="https://open.spotify.com/embed/track/44XjoNvtwevktFKjvVe1vH" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>')
+}
+window.onSpotifyIframeApiReady=api=>{
+ if(!$('#mount'))return
+ try{
+ api.createController($('#mount'),{width:'100%',height:80,uri:'spotify:track:44XjoNvtwevktFKjvVe1vH'},player=>{
+ controller=player
+ player.addListener('ready',()=>{if(opened)attempt()})
+ player.addListener('playback_update',event=>{
+ if(!opened)return
+ if(!event.data.isPaused){wantsMusic=false;tip.textContent='♫　Andrea · Bad Bunny y Buscabulla'}
+ else tip.textContent='Toca ▶ en Spotify para escuchar Andrea'
+ })
+ })
+ }catch{fallback()}
+}
+const sdk=document.createElement('script')
+sdk.src='https://open.spotify.com/embed/iframe-api/v1'
+sdk.onerror=fallback
+document.head.append(sdk)
+setTimeout(fallback,7000)
+function reveal(sound){
+ if(opened)return
+ opened=true;wantsMusic=sound
+ if(sound)attempt()
+ else tip.textContent='Si te apetece escuchar Andrea, toca ▶'
+ welcome.classList.add('opening')
+ if(!reduce)$('#unwrap').insertAdjacentHTML('beforeend',many(19,()=>`<b class="burst" style="--x:${rand()*520-260}px;--y:${-60-rand()*240}px"></b>`))
+ setTimeout(()=>{
+ welcome.hidden=true;$('#experience').inert=false
+ start.focus({preventScroll:true})
+ resize()
+ },reduce?0:1300)
+}
+$('#unwrap').onclick=()=>reveal(true)
+$('#silent').onclick=()=>reveal(false)
